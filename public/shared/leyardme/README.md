@@ -25,3 +25,13 @@ Most images are small (500 to 700 px wide). Fine for cards, too small for a full
 | `Aalto-University-elevates-stage-experience-with.jpg` | Case study (Finland, not regional) |
 | `Adria-Productions-Elevates-Sports.jpg` | Case study (Croatia, not regional) |
 | `Beijing-2022-Winter-Olympics.webp` | Case study (Beijing 2022) |
+| `product-directlight-slim.webp` | Planar DirectLight Slim (MicroLED) |
+| `product-tvf.webp` | Leyard TVF Series (fine pitch) |
+| `product-m135.webp` | Leyard M135 (all-in-one 135") |
+| `product-at.webp` | Leyard AT Series (29.5 mm deep) |
+| `product-mgp-complete.webp` | Leyard MGP Complete (108", 136", 163", 217" walls with person for scale) |
+| `product-uc-complete.webp` | Leyard UC Complete (21:9 and 32:9) |
+| `product-vhc.webp` | Leyard VHC Series (entry level) |
+| `product-nev.png` | Leyard NEV Series (large venues) |
+
+All product images are 700x500 on white. `Planar-DirectLight-Pro-Series.webp` shows the cabinet front and back.

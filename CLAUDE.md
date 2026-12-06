@@ -10,7 +10,7 @@ Shared context every thread uses:
 - `docs/HOMEPAGE-PLAN.md`: the homepage sections every prototype covers
 - `docs/research/`: longer notes on leyardme.sa, leyardhk.com and planar.com
 - `public/shared/leyardme/`: real logo, images and video from the client site (see its README). Use them as `/shared/leyardme/<file>`. Don't edit this folder from a prototype thread.
-- `docs/HERO-APPROACHES.md`: three blueprint-to-product hero approaches, one per thread
+- `docs/HERO-APPROACHES.md`: four blueprint-to-product hero approaches (one per thread) and the real-products-only rule
 - `docs/THREAD-KICKOFF.md`: the template for starting a new prototype thread
 
 ## Stack

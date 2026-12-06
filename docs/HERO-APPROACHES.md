@@ -1,10 +1,10 @@
 # Hero approaches: blueprint to product
 
-Three takes on one idea for the homepage hero: **as you scroll, a technical drawing becomes the real, lit LED wall.** It tells Leyard Middle East's story in one move: designed and made in Saudi Arabia, delivered as a working product.
+Four takes on one idea for the homepage hero: **as you scroll, a technical drawing becomes the real, lit LED wall.** It tells Leyard Middle East's story in one move: designed and made in Saudi Arabia, delivered as a working product.
 
 One thread per approach. Each one builds the hero first, then the rest of the homepage from `docs/HOMEPAGE-PLAN.md`.
 
-## Shared rules for all three
+## Shared rules for all four
 
 - **The drawing is code, not an image.** A video wall is a grid of cabinets, so draw it as SVG: cabinet grid, dimension lines, pixel-pitch callouts, a title block like an engineering sheet ("LEYARD ME / LED VIDEO WALL / P1.2 / 4.8 x 2.7 m / DWG 001"). Crisp at any size.
 - **The "real" wall plays the client's video.** Put `/shared/leyardme/intro-video.mp4` inside the wall's screen area, with a soft LED glow and a light pixel-grid texture on top. That gets past the small source images.
@@ -14,6 +14,14 @@ One thread per approach. Each one builds the hero first, then the rest of the ho
 - **Phone:** shorter pin, drawing simplified (fewer callouts), headline stacks above the visual.
 - **Reduced motion:** with `prefers-reduced-motion`, show the finished product state with no pin.
 - **Arabic:** keep headline text in a layer that can flip to RTL (the sweep direction can flip too).
+
+## Real products only (applies to all four)
+
+- The product in the hero must be a **real LMD product**, taken from the images in `public/shared/leyardme/` (see its README for which file is which product). Do not invent a product shape.
+- The sketch or blueprint must trace that product's real form: its proportions, cabinet layout, bezels and back structure as seen in the photo. Look at the image before drawing.
+- If you build a 3D or CSS-3D version, model it from one of those photos and name in a code comment which file it is based on.
+- Good picks: Planar DirectLight Pro cabinets (`Planar-DirectLight-Pro-Series.webp`, shows front and back of the cabinet, ideal for an exploded view), Leyard MGP Complete (`product-mgp-complete.webp`, 108" to 217" all-in-one walls), Leyard TVF, M135, AT, UC Complete, Planar Clarity Matrix G3 (LCD wall), Complete wall solution.
+- The source photos are 700 px wide on white backgrounds. For a large product view, use the photo cut out on a dark scene, the CSS/SVG wall built from the photo's proportions, or the intro video inside the wall.
 
 ---
 
@@ -71,6 +79,26 @@ One thread per approach. Each one builds the hero first, then the rest of the ho
 
 ---
 
+## D. The Curtain
+
+**The idea:** hero text sits on the left; the product sketch fills the right. A single line runs across the bottom of the hero and acts as a curtain: as you scroll it rises, and below it the sketch is replaced by the real product.
+
+**The line's shape:** starts at the left edge, runs flat to a bit past the middle of the screen (about 55–60%), rounds down in a smooth curve, then rounds again to run flat to the right edge. So it is a flat line with a soft step down in it, like a stretched S lying on its side. Thin, Leyard red, with a slight glow.
+
+**Scroll story**
+1. 0%: layout shifted left: headline, short text and CTAs on the left; the initial sketch of the product (line drawing traced from the real product photo) on the right. The line sits near the bottom of the hero.
+2. 0–90%: the whole line moves up. Above the line is the sketch; below it is the finished product (photo cut-out or 3D model of the same product, lit and in context). Because of the step in the line, the right side of the product is revealed slightly ahead of the left, which makes it feel shaped rather than a flat wipe. The sketch and product line up exactly, so it reads as the drawing turning into the product.
+3. 90–100%: the line passes the top and fades; the product is fully visible; small spec tags appear (product name, pitch, "Made in KSA" where true).
+
+**How:** sketch layer and product layer stacked at the same size. The product layer is clipped by an SVG `clipPath` (or CSS `clip-path: path()`) whose top edge is the stepped curve; scroll moves the path's y position. A matching stroke path draws the visible red line on the edge. Keep the step's shape constant; only its height changes. Headline column stays still the whole time.
+
+**Why it works:** calm and editorial, with the text always readable on the left. The step in the line gives it a signature.
+**Risk:** the sketch and product must line up closely or the effect breaks. Trace the sketch directly over the chosen product photo.
+
+**Slug:** `hero-curtain`
+
+---
+
 ## Kickoff messages
 
 Paste one into a new thread (see `docs/THREAD-KICKOFF.md` for the full template).
@@ -93,5 +121,12 @@ Read docs/CLIENT-BRIEF.md, docs/HOMEPAGE-PLAN.md and docs/HERO-APPROACHES.md fir
 New homepage prototype for LMD (Leyard Middle East).
 Slug: hero-assembly
 Direction: Approach C "Exploded to installed" in docs/HERO-APPROACHES.md. Build the hero first and get it really good, then the rest of the homepage.
+Read docs/CLIENT-BRIEF.md, docs/HOMEPAGE-PLAN.md and docs/HERO-APPROACHES.md first.
+```
+
+```
+New homepage prototype for LMD (Leyard Middle East).
+Slug: hero-curtain
+Direction: Approach D "The Curtain" in docs/HERO-APPROACHES.md. Build the hero first and get it really good, then the rest of the homepage.
 Read docs/CLIENT-BRIEF.md, docs/HOMEPAGE-PLAN.md and docs/HERO-APPROACHES.md first.
 ```
