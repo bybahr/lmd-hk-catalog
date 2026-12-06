@@ -4,6 +4,14 @@ Prototypes of LMD's website, shown to the client at the meeting on 2026-12-07. S
 
 Read `docs/CLIENT-BRIEF.md` first. It holds what we know about the client. Add new facts there, not in thread chat.
 
+Shared context every thread uses:
+
+- `docs/CLIENT-BRIEF.md`: who the client is (Leyard Middle East), offer, brand colors and fonts, facts safe to use, open questions
+- `docs/HOMEPAGE-PLAN.md`: the homepage sections every prototype covers
+- `docs/research/`: longer notes on leyardme.sa, leyardhk.com and planar.com
+- `public/shared/leyardme/`: real logo, images and video from the client site (see its README). Use them as `/shared/leyardme/<file>`. Don't edit this folder from a prototype thread.
+- `docs/THREAD-KICKOFF.md`: the template for starting a new prototype thread
+
 ## Stack
 
 - Vite, React 19, TypeScript, Tailwind CSS v4, React Router
