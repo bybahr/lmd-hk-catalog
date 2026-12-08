@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap');
+
+@font-face {
+  font-family: 'Venus Rising';
+  src: url('/hk-catalog/fonts/Venus-Rising-Rg.otf') format('opentype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+.hkc {
+  --ink: #112228;
+  --ink-2: #4a585c;
+  --ink-3: #7c878a;
+  --line: #e2e6e6;
+  --line-2: #cdd3d3;
+  --mist: #f4f5f5;
+  --red: #af272f;
+  font-family: 'Mona Sans', system-ui, sans-serif;
+  color: var(--ink);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hkc .display {
+  font-family: 'Venus Rising', 'Mona Sans', sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 1.08;
+}
+
+.hkc .num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* One corner sinks inward: the recurring "scooped corner". */
+.hkc .scoop-tr {
+  -webkit-mask: radial-gradient(circle at 100% 0, transparent 56px, #000 57px);
+  mask: radial-gradient(circle at 100% 0, transparent 56px, #000 57px);
+}
+.hkc .scoop-bl {
+  -webkit-mask: radial-gradient(circle at 0 100%, transparent 64px, #000 65px);
+  mask: radial-gradient(circle at 0 100%, transparent 64px, #000 65px);
+}
+@media (max-width: 640px) {
+  .hkc .scoop-tr {
+    -webkit-mask: radial-gradient(circle at 100% 0, transparent 32px, #000 33px);
+    mask: radial-gradient(circle at 100% 0, transparent 32px, #000 33px);
+  }
+  .hkc .scoop-bl {
+    -webkit-mask: radial-gradient(circle at 0 100%, transparent 36px, #000 37px);
+    mask: radial-gradient(circle at 0 100%, transparent 36px, #000 37px);
+  }
+}
+
+.hkc .no-scrollbar {
+  scrollbar-width: none;
+}
+.hkc .no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes hkc-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.hkc .fill-bar {
+  transform-origin: left;
+  animation: hkc-fill linear forwards;
+}
+
+@keyframes hkc-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.hkc .card-in {
+  animation: hkc-in 360ms cubic-bezier(.2,.7,.2,1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hkc .fill-bar, .hkc .card-in { animation: none; }
+}
