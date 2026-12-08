@@ -92,7 +92,7 @@ export function Catalog({ tab, setTab }: { tab: CategoryId | 'all'; setTab: (t: 
           </div>
         </div>
 
-        <ul key={`${tab}-${env}`} className="grid grid-cols-1 gap-px overflow-hidden rounded-[4px] border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <ul key={`${tab}-${env}`} className="grid grid-cols-2 gap-px overflow-hidden rounded-[4px] border border-[var(--line)] bg-[var(--line)] lg:grid-cols-3 xl:grid-cols-4">
           {list.map((p, i) => (
             <li key={p.id} className="card-in bg-white" style={{ animationDelay: `${Math.min(i, 8) * 35}ms` }}>
               <ProductCard p={p} />
@@ -105,6 +105,10 @@ export function Catalog({ tab, setTab }: { tab: CategoryId | 'all'; setTab: (t: 
             </li>
           )}
           {/* fill the last row so the hairline grid stays clean */}
+          {list.length % 2 === 1 && <li aria-hidden className="bg-white lg:hidden" />}
+          {Array.from({ length: (3 - (list.length % 3)) % 3 }).map((_, i) => (
+            <li key={`t${i}`} aria-hidden className="hidden bg-white lg:block xl:hidden" />
+          ))}
           {Array.from({ length: (4 - (list.length % 4)) % 4 }).map((_, i) => (
             <li key={`f${i}`} aria-hidden className="hidden bg-white xl:block" />
           ))}
@@ -134,13 +138,13 @@ export function Catalog({ tab, setTab }: { tab: CategoryId | 'all'; setTab: (t: 
 
 function ProductCard({ p }: { p: Product }) {
   return (
-    <a href="#" className="group flex h-full flex-col p-5 sm:p-6">
+    <a href="#" className="group flex h-full flex-col p-3.5 sm:p-6">
       <div className="relative flex aspect-[4/3] items-center justify-center">
         <img
           src={p.img}
           alt={`${p.brand} ${p.name}`}
           loading="lazy"
-          className="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.04]"
+          className="absolute inset-0 h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.04]"
         />
         {p.tag && (
           <span className="absolute left-0 top-0 rounded-[2px] bg-[var(--ink)] px-1.5 py-0.5 text-[10.5px] font-semibold uppercase tracking-[0.06em] text-white">
@@ -151,20 +155,20 @@ function ProductCard({ p }: { p: Product }) {
 
       <div className="mt-5 flex items-baseline justify-between gap-3 text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--ink-3)]">
         <span>{p.brand}</span>
-        <span>{p.env}</span>
+        <span className="hidden sm:inline">{p.env}</span>
       </div>
-      <h3 className="mt-1 text-[19px] font-semibold tracking-[-0.01em] group-hover:text-[var(--red)]">{p.name}</h3>
-      <p className="mt-1 text-[14px] leading-snug text-[var(--ink-2)]">{p.line}</p>
+      <h3 className="mt-1 text-[15px] leading-tight font-semibold sm:text-[19px] tracking-[-0.01em] group-hover:text-[var(--red)]">{p.name}</h3>
+      <p className="mt-1 hidden text-[14px] leading-snug text-[var(--ink-2)] sm:block">{p.line}</p>
 
-      <dl className="mt-auto pt-5 text-[13px]">
+      <dl className="mt-auto pt-4 text-[12px] sm:pt-5 sm:text-[13px]">
         <div className="border-t border-[var(--line)] pt-3">
-          <div className="flex items-baseline justify-between gap-3">
+          <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
             <dt className="text-[var(--ink-3)]">{p.pitch ? 'Pixel pitch' : p.specLabel}</dt>
-            <dd className="num text-right font-semibold">{p.pitch ? `${p.pitch[0]}–${p.pitch[1]} mm` : p.specValue}</dd>
+            <dd className="num font-semibold sm:text-right">{p.pitch ? `${p.pitch[0]}–${p.pitch[1]} mm` : p.specValue}</dd>
           </div>
-          {p.pitch && <PitchScale range={p.pitch} />}
+          {p.pitch && <div className="hidden sm:block"><PitchScale range={p.pitch} /></div>}
         </div>
-        <div className="mt-3 flex items-baseline justify-between gap-3 border-t border-[var(--line)] pt-3">
+        <div className="mt-3 hidden items-baseline justify-between gap-3 border-t border-[var(--line)] pt-3 sm:flex">
           <dt className="text-[var(--ink-3)]">Use</dt>
           <dd className="text-right">{p.use}</dd>
         </div>
@@ -194,7 +198,7 @@ function PitchScale({ range }: { range: [number, number] }) {
       <div className="num relative mt-1 h-3 text-[10px] text-[var(--ink-3)]">
         {[1, 2.5, 5, 10].map((t) => (
           <span key={t} className="absolute -translate-x-1/2 last:-translate-x-full" style={{ left: `${pos(t)}%` }}>
-            {t}{t === 10 ? ' mm' : ''}
+            {t}
           </span>
         ))}
       </div>

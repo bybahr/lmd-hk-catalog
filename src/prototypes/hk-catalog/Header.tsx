@@ -208,8 +208,8 @@ function ProductsMega({ cat, setCat, pick }: { cat: CategoryId; setCat: (c: Cate
         <div className="grid grid-cols-4 gap-4">
           {items.slice(0, 4).map((p) => (
             <button key={p.id} onClick={() => pick(cat)} className="group text-left">
-              <div className="flex aspect-[7/5] items-center justify-center rounded-[3px] border border-[var(--line)] bg-white p-3 transition-colors group-hover:border-[var(--line-2)]">
-                <img src={p.img} alt="" className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]" />
+              <div className="relative aspect-[7/5] rounded-[3px] border border-[var(--line)] bg-white transition-colors group-hover:border-[var(--line-2)]">
+                <img src={p.img} alt="" className="absolute inset-3 h-[calc(100%-24px)] w-[calc(100%-24px)] object-contain transition-transform duration-300 group-hover:scale-[1.03]" />
               </div>
               <p className="mt-2.5 text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--ink-3)]">{p.brand}</p>
               <p className="text-[14px] font-semibold">{p.name}</p>

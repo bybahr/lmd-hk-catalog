@@ -150,7 +150,7 @@ export function Milestone({ onCategory }: { onCategory: (c: CategoryId) => void 
           <p className="text-[13px] font-medium text-[var(--red)]">Product milestone</p>
           <h2 className="display mt-4 text-[22px] sm:text-[26px]">The world’s first DCI-certified MicroLED cinema screen</h2>
           <p className="mt-5 text-[16px] leading-relaxed text-[var(--ink-2)]">
-            Leyard’s 0.9 mm MicroLED cinema screen, 3.8 m × 2 m, passed DCI certification. The same technology goes into the Infinity Cinema Wall for private screening rooms.
+            Leyard’s 0.9 mm MicroLED cinema screen, 3.8 m × 2 m, passed DCI certification. For private screening rooms, see the Infinity Cinema Wall.
           </p>
           <button
             onClick={() => onCategory('cinema')}
@@ -186,7 +186,7 @@ export function Cases({ onCategory }: { onCategory: (c: CategoryId) => void }) {
       <div className="mx-auto max-w-[1360px] px-5 lg:px-10">
         <h2 className="display text-[30px] sm:text-[40px] lg:text-[52px]">Case studies</h2>
         <p className="mt-5 max-w-[52ch] text-[17px] leading-relaxed text-[var(--ink-2)]">
-          From Riyadh and the Gulf to Olympic stadiums. Every project lists the product behind it.
+          From Riyadh and the Gulf to Olympic stadiums and national broadcasters.
         </p>
 
         <h3 className="mt-14 text-[13px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-3)]">In the Gulf</h3>
@@ -264,7 +264,7 @@ export function Solutions() {
         <h2 className="display text-[30px] sm:text-[40px] lg:text-[52px]">Solutions</h2>
         <div className="mt-5 flex flex-wrap items-end justify-between gap-6">
           <p className="max-w-[52ch] text-[17px] leading-relaxed text-[var(--ink-2)]">
-            Eleven settings we design for, each with its own products, mounting and service plan.
+            Find the right wall for the space, from control rooms to private cinemas.
           </p>
           <div className="flex gap-2">
             <button onClick={() => scroll(-1)} aria-label="Previous" className="flex h-11 w-11 items-center justify-center rounded-[3px] border border-[var(--line-2)] hover:border-[var(--ink)]">←</button>
@@ -274,7 +274,7 @@ export function Solutions() {
       </div>
       <div
         ref={ref}
-        className="no-scrollbar mt-10 flex snap-x gap-4 overflow-x-auto scroll-px-5 px-5 lg:scroll-px-10 lg:px-[max(2.5rem,calc((100vw-1360px)/2+2.5rem))]"
+        className="hkc-rail no-scrollbar mt-10 flex snap-x gap-4 overflow-x-auto"
       >
         {solutions.map((s, k) => (
           <a key={s.name} href="#" className="group w-[62vw] shrink-0 snap-start sm:w-[280px]">

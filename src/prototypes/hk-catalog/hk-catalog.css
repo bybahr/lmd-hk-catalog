@@ -80,3 +80,13 @@
 @media (prefers-reduced-motion: reduce) {
   .hkc .fill-bar, .hkc .card-in { animation: none; }
 }
+
+/* Solutions rail: first tile lines up with the page container, tiles run off the right edge. */
+.hkc .hkc-rail {
+  --gutter: max(20px, calc((100vw - 1360px) / 2 + 20px));
+  padding-inline: var(--gutter);
+  scroll-padding-inline: var(--gutter);
+}
+@media (min-width: 1024px) {
+  .hkc .hkc-rail { --gutter: max(40px, calc((100vw - 1360px) / 2 + 40px)); }
+}
