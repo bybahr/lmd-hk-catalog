@@ -139,3 +139,7 @@ Current site is **English only**. A Saudi client will almost certainly want **Ar
 ## Notes from calls
 
 - (none yet)
+
+## Direction update (2026-12-08)
+
+After the 2026-12-07 meeting the client asked for a site closer to the Leyard HK site (https://www.leyardhk.com), improved: more modern and sleeker. Keep HK's structure and content model (products / case studies / solutions / support / about / press nav, landmark-project hero slider, stats intro, product grid, case grid, news), not a free redesign. Four proof-of-concept threads: hk-refined, hk-editorial, hk-catalog, hk-showcase.
